@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using YoungGeneral.Anylizers;
+using YoungGeneral.Anylizers.Alphabet;
 using YoungGeneral.Expressions;
 using YoungGeneral.Interpreter;
 using YoungGeneral.Utility;
@@ -26,7 +27,9 @@ internal class Program
 
     private static void Main(string[] args)
     {
-#if !DEBUG
+#if DEBUG
+        Test();
+#else
         Console.Write('\n');
 
         if (2 < args.Length)
@@ -39,8 +42,7 @@ internal class Program
         }
 
         Console.Write('\n');
-#else
-        Test();
+        
 #endif
     }
 
@@ -52,11 +54,14 @@ internal class Program
 
         TimeTimer timer = TimeTimer.StartTimer();
 
-        var exp = Expression.Parse("1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1");
+        List<Lexeme> lexemes = YoungAlphabeticAnalyzer.Analysis("young = pisun: number");
 
         TimeSpan end = timer.GetTimeFromStart();
-        
-        Console.WriteLine(exp.Result());
+
+        foreach (var item in lexemes)
+        {
+            
+        }
         Console.WriteLine("Speed: " + end.TotalMilliseconds);
 
         Console.WriteLine("Testing finished.");

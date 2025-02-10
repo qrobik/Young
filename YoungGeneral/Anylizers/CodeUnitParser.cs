@@ -1,9 +1,10 @@
 ﻿using System.Text.RegularExpressions;
+using YoungGeneral.Anylizers.Alphabet;
 using YoungGeneral.Anylizers.CodeUnits;
 
 namespace YoungGeneral.Anylizers
 {
-    public class CodeUnitParser
+    public static class CodeUnitParser
     {
         public enum CodeUnitPattern
         {
@@ -13,57 +14,26 @@ namespace YoungGeneral.Anylizers
             Import
         }
 
-        private static Dictionary<CodeUnitPattern, string> _patterns = new Dictionary<CodeUnitPattern, string>
+        public static CodeUnit Parse(Lexeme[] lexemes, int line)
         {
-            { CodeUnitPattern.VariableValueSetting, @"(?<name>\p{L}+)=(?<value>.*)" },
-            { CodeUnitPattern.MethodCall , @"((?<path>\p{L}+)(\.)?)+\((?<params>.*)\)" },
-            { CodeUnitPattern.VariableDeclaration ,@"(?<name>\p{L}+)=(?<value>.*):(?<type>.*)" },
-            { CodeUnitPattern.Import, @"<<('(?<lib>[^,]+)'[\s,]*?)+>>" }
-        };
-
-        public static CodeUnit Parse(string str, int line)
-        {
-            for (int i = 0; i < _patterns.Count; i++)
+            foreach (var item in Enum.GetValues<CodeUnitPattern>())
             {
-                CodeUnitPattern pattern = (CodeUnitPattern)i;
-
-                Match match = Regex.Match(str, _patterns[pattern]);
-                if (match.Success)
-                {
-                    return MatchToCodeUnit(match.Groups, pattern, line);
-                }
+                
             }
 
-            return null!;
+            throw new InvalidCastException("Couldn't parse given lexemes in codeunit");
         }
 
         private static CodeUnit MatchToCodeUnit(GroupCollection groups, CodeUnitPattern pattern, int line)
         {
-            CodeUnit codeUnit = null!;
-
-            switch (pattern)
+            return pattern switch
             {
-                case CodeUnitPattern.VariableDeclaration: 
-                    codeUnit = new CreateVariableCodeUnit(groups["name"].Value, groups["value"].Value, groups["type"].Value, line); 
-                    break;
-
-                case CodeUnitPattern.MethodCall:
-                    codeUnit = new CallMethodCodeUnit(groups["path"].Value, groups["params"].Value, line);
-                    break;
-
-                case CodeUnitPattern.VariableValueSetting:
-                    codeUnit = new SetVariableCodeUnit(groups["name"].Value, groups["value"].Value, line);
-                    break;
-
-                case CodeUnitPattern.Import:
-                    codeUnit = new ImportCodeUnit(groups["lib"].Captures.Select((capture) => capture.Value), line);
-                    break;
-
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(pattern), "the pattern conversion method is not defined.");
-            }
-
-            return codeUnit;
+                CodeUnitPattern.VariableDeclaration => new CreateVariableCodeUnit(groups["name"].Value, groups["value"].Value, groups["type"].Value, line),
+                CodeUnitPattern.MethodCall => new CallMethodCodeUnit(groups["path"].Value, groups["params"].Value, line),
+                CodeUnitPattern.VariableValueSetting => new SetVariableCodeUnit(groups["name"].Value, groups["value"].Value, line),
+                CodeUnitPattern.Import => new ImportCodeUnit(groups["lib"].Captures.Select((capture) => capture.Value), line),
+                _ => throw new ArgumentOutOfRangeException(nameof(pattern), "the pattern conversion method is not defined."),
+            };
         }
     }
 }

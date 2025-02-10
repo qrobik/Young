@@ -2,6 +2,9 @@
 {
     public enum LexemeType
     {
+        Tabulation,
+        NewLine,
+
         Word,
 
         String,
@@ -15,6 +18,9 @@
         Division,
 
         OpenParathesis,
-        CloseParathesis
+        CloseParathesis,
+
+        Colon,
+        Grid
     }
 }

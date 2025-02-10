@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Text;
+using System.Text.RegularExpressions;
 
 namespace YoungGeneral.Anylizers.Alphabet
 {
@@ -6,30 +7,38 @@ namespace YoungGeneral.Anylizers.Alphabet
     {
         private static LexemeCheck[] _lexemeChecks =
         {
+            new("\t", LexemeType.Tabulation),
+            new(Environment.NewLine, LexemeType.NewLine),
+
             new(@"\p{L}+", LexemeType.Word),
 
             new("\"(.*)\"", LexemeType.String),
             new(@"\p{N}+\.?\p{N}+", LexemeType.Number),
 
-            new(@"=", LexemeType.Assign),
+            new("=", LexemeType.Assign),
 
-            new(@"+", LexemeType.Plus),
-            new(@"-", LexemeType.Minus),
-            new(@"*", LexemeType.Multiplication),
-            new(@"/", LexemeType.Division),
+            new("+", LexemeType.Plus),
+            new("-", LexemeType.Minus),
+            new("*", LexemeType.Multiplication),
+            new("/", LexemeType.Division),
 
-            new(@"(", LexemeType.OpenParathesis),
-            new(@")", LexemeType.CloseParathesis)
+            new("(", LexemeType.OpenParathesis),
+            new(")", LexemeType.CloseParathesis),
+
+            new(":", LexemeType.Colon),
+            new("#", LexemeType.Grid)
         };
 
         public static List<Lexeme> Analysis(string source)
         {
+            string cleanedCode = RemoveSpace(source);
+
             var lexemes = new List<Lexeme>();
 
             int index = 0;
-            while (index < source.Length)
+            while (index < cleanedCode.Length)
             {
-                var lexeme = GetLexeme(source.Substring(index, source.Length), index);
+                var lexeme = GetLexeme(cleanedCode.Substring(index, cleanedCode.Length), index);
 
                 index += lexeme.Source.Length;
             }
@@ -49,6 +58,31 @@ namespace YoungGeneral.Anylizers.Alphabet
             }
 
             throw new ArgumentOutOfRangeException(nameof(input), "Unidentified input, in " + posInOriginal);
+        }
+
+        private static string RemoveSpace(string code)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            for (int i = 0; i < code.Length; i++)
+            {
+                if (code[i] == '"')
+                {
+                    do
+                    {
+                        sb.Append(code[i]);
+                        i++;
+                    } while (i < code.Length && code[i] != '"');
+
+                    sb.Append(code[i]);
+                }
+                else if (code[i] != ' ')
+                {
+                    sb.Append(code[i]);
+                }
+            }
+
+            return sb.ToString();
         }
     }
 }

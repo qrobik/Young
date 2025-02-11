@@ -8,7 +8,7 @@ namespace YoungGeneral.Anylizers.Alphabet
         private static LexemeCheck[] _lexemeChecks =
         {
             new("\t", LexemeType.Tabulation),
-            new(Environment.NewLine, LexemeType.NewLine),
+            new(@"\n|\n\r", LexemeType.NewLine),
 
             new(@"\p{L}+", LexemeType.Word),
 
@@ -17,28 +17,64 @@ namespace YoungGeneral.Anylizers.Alphabet
 
             new("=", LexemeType.Assign),
 
-            new("+", LexemeType.Plus),
+            new(@"\+", LexemeType.Plus),
             new("-", LexemeType.Minus),
-            new("*", LexemeType.Multiplication),
+            new(@"\*", LexemeType.Multiplication),
             new("/", LexemeType.Division),
 
-            new("(", LexemeType.OpenParathesis),
-            new(")", LexemeType.CloseParathesis),
+            new(@"\(", LexemeType.OpenParathesis),
+            new(@"\)", LexemeType.CloseParathesis),
 
             new(":", LexemeType.Colon),
             new("#", LexemeType.Grid)
         };
 
-        public static List<Lexeme> Analysis(string source)
+        public static List<Lexeme> AnalysisCollectioned(string source)
         {
             string cleanedCode = RemoveSpace(source);
 
             var lexemes = new List<Lexeme>();
 
-            int index = 0;
-            while (index < cleanedCode.Length)
+            for (int i = 0; i < _lexemeChecks.Length; i++)
             {
-                var lexeme = GetLexeme(cleanedCode.Substring(index, cleanedCode.Length), index);
+                var check = _lexemeChecks[i];
+                MatchCollection matches = Regex.Matches(cleanedCode, check.Regex);
+                if (matches.Count > 0)
+                {
+                    if (matches.Count > 1)
+                    {
+                        foreach (Match match in matches)
+                        {
+                            lexemes.Add(new Lexeme(match.Value, check.CheckType, match.Index));
+                        }
+                    }
+                    else
+                    {
+                        Match match = matches[0];
+                        lexemes.Add(new Lexeme(match.Value, check.CheckType, match.Index));
+                    }
+                }
+            }
+
+            lexemes.Sort((a, b) => a.DefPosition.CompareTo(b.DefPosition));
+
+            return lexemes;
+        }
+
+        public static List<Lexeme> AnalysisStepped(string source)
+        {
+            var lexemes = new List<Lexeme>();
+
+            for (int index = 0; index < source.Length; )
+            {
+                if (source[index] == ' ')
+                {
+                    index++;
+                    continue;
+                }
+
+                Lexeme lexeme = GetLexeme(source[index..source.Length], index);
+                lexemes.Add(lexeme);
 
                 index += lexeme.Source.Length;
             }
@@ -46,12 +82,13 @@ namespace YoungGeneral.Anylizers.Alphabet
             return lexemes;
         }
 
+
         public static Lexeme GetLexeme(string input, int posInOriginal)
         {
             for (int i = 0; i < _lexemeChecks.Length; i++)
             {
                 Match match = Regex.Match(input, _lexemeChecks[i].Regex);
-                if (match.Success)
+                if (match.Length > 0)
                 {
                     return new Lexeme(match.Value, _lexemeChecks[i].CheckType, posInOriginal);
                 }

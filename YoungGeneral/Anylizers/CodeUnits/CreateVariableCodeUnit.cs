@@ -1,4 +1,5 @@
-﻿using YoungGeneral.Expressions;
+﻿using YoungGeneral.Anylizers.Alphabet;
+using YoungGeneral.Expressions;
 using YoungGeneral.Interpreter;
 
 namespace YoungGeneral.Anylizers.CodeUnits;
@@ -9,11 +10,9 @@ public class CreateVariableCodeUnit : CodeUnit
     public readonly string Value;
     public readonly string Type;
 
-    public CreateVariableCodeUnit(string name, string value, string type, int defLine) : base(defLine)
+    public CreateVariableCodeUnit(LexemeLine line, int defLine) : base(defLine)
     {
-        Name = name;
-        Value = value;
-        Type = type;
+
     }
 
     internal override void Interpret()

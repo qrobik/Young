@@ -51,19 +51,24 @@ internal class Program
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
         Console.WriteLine("Testing.");
+        Console.WriteLine();
+
+        string source = "young = \"pisun\": number\n";
+        Console.WriteLine("Source: \'" + source +"\'");
+        Console.WriteLine();
 
         TimeTimer timer = TimeTimer.StartTimer();
 
-        List<Lexeme> lexemes = YoungAlphabeticAnalyzer.Analysis("young = pisun: number");
+        List<Lexeme> lexemes = YoungAlphabeticAnalyzer.AnalysisStepped(source);
 
         TimeSpan end = timer.GetTimeFromStart();
 
         foreach (var item in lexemes)
         {
-            
+            Console.WriteLine($"Type: {item.Type}, source: '{item.Source}', position: {item.DefPosition}");
         }
-        Console.WriteLine("Speed: " + end.TotalMilliseconds);
-
+        Console.WriteLine("Time: " + end.TotalMilliseconds + " ms");
+        Console.WriteLine();
         Console.WriteLine("Testing finished.");
     }
 
@@ -71,8 +76,10 @@ internal class Program
     {
         string testCode = "young = 5: number\nyoung = young + 4\n";
 
+        var lexemes = YoungAlphabeticAnalyzer.AnalysisStepped(testCode);
+
         var anylizer = new YoungSymbolicCodeAnalyzer();
-        var info = anylizer.Analysis(testCode);
+        var info = anylizer.Analysis(lexemes.ToArray());
 
         var interpreter = new YoungInterpreter();
         interpreter.Interpret(info.CodeUnits.ToArray());

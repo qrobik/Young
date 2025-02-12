@@ -7,16 +7,17 @@ namespace YoungGeneral.Anylizers.CodeUnits;
 public class CreateVariableCodeUnit : CodeUnit
 {
     public readonly string Name;
-    public readonly string Value;
+    public readonly Expression Value;
     public readonly string Type;
 
     public CreateVariableCodeUnit(LexemeLine line, int defLine) : base(defLine)
     {
-
+        Name = line.GetAt(0)
+        Type = line.GetLast()
     }
 
     internal override void Interpret()
     {
-        Context.AddVariable(Name, Expression.Parse(Value).Result());
+        Context.AddVariable(Name, Value.Result());
     }
 }

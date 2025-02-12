@@ -29,38 +29,6 @@ namespace YoungGeneral.Anylizers.Alphabet
             new("#", LexemeType.Grid)
         };
 
-        public static List<Lexeme> AnalysisCollectioned(string source)
-        {
-            string cleanedCode = RemoveSpace(source);
-
-            var lexemes = new List<Lexeme>();
-
-            for (int i = 0; i < _lexemeChecks.Length; i++)
-            {
-                var check = _lexemeChecks[i];
-                MatchCollection matches = Regex.Matches(cleanedCode, check.Regex);
-                if (matches.Count > 0)
-                {
-                    if (matches.Count > 1)
-                    {
-                        foreach (Match match in matches)
-                        {
-                            lexemes.Add(new Lexeme(match.Value, check.CheckType, match.Index));
-                        }
-                    }
-                    else
-                    {
-                        Match match = matches[0];
-                        lexemes.Add(new Lexeme(match.Value, check.CheckType, match.Index));
-                    }
-                }
-            }
-
-            lexemes.Sort((a, b) => a.DefPosition.CompareTo(b.DefPosition));
-
-            return lexemes;
-        }
-
         public static List<Lexeme> AnalysisStepped(string source)
         {
             var lexemes = new List<Lexeme>();

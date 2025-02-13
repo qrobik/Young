@@ -12,8 +12,8 @@ public class CreateVariableCodeUnit : CodeUnit
 
     public CreateVariableCodeUnit(LexemeLine line, int defLine) : base(defLine)
     {
-        Name = line.GetAt(0)
-        Type = line.GetLast()
+        Name = line.GetAt(0).Source;
+        Type = line.GetLast().Source;
     }
 
     internal override void Interpret()

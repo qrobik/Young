@@ -11,5 +11,15 @@
             _lexemes = source[start..end];
             Length = _lexemes.Length;
         }
+
+        public Lexeme GetAt(int index)
+        {
+            return _lexemes[index];
+        }
+
+        public Lexeme GetLast()
+        {
+            return _lexemes[_lexemes.Length - 1];
+        }
     }
 }

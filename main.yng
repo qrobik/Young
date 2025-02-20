@@ -1,32 +1,27 @@
 << math >>
 
-Perceptron{
+NeuronNet{
+}
+NeuronLayer{
 }
 Neuron{
-	input = {}: Synapse[]
-	output = nil: Axon
+	weights = {}: number[]
 
 	bias = 0: number
 	
-	activate(value: number)
+	activate => (value: number)
 		sum = 0: number
 		i = 0: number
-		~~~()
+		~~~(i < input.length)
+			
 	#>> nil
 }
-Synapse{
-	connectedNeurons = {}: Neuron[]
 
-	weight = math.random(-1, 1): number
+main()
+	desiredResult = 4: number
 
-	sendSignal(signal: number)
-		
-	#>> nil
-}
-Axon{
-	connectedSynapses = {}: Synapse[]
-
-	sendSignal(signal: number)
-		
-	#>> nil
-}
+	in1 = 2: number
+	in2 = 2: number
+	action = 0: number -- this is declaring + action
+	
+#>> 0

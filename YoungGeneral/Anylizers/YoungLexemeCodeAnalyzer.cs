@@ -3,7 +3,7 @@ using YoungGeneral.Utility;
 
 namespace YoungGeneral.Anylizers;
 
-public class YoungSymbolicCodeAnalyzer
+public class YoungLexemeCodeAnalyzer
 {
     private AnylisisInfo _info = new AnylisisInfo();
 

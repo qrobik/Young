@@ -1,0 +1,19 @@
+<<  >>
+
+Neuron{
+	bias = 0: number
+	connections = {}: NeuronConnection[]
+	
+	new()
+		
+	#=> Neuron
+}
+NeuronConnection{
+	weight = 0: number
+	
+	from = {}: Neuron
+	to = {}: Neuron
+	
+	submit()
+	#=> 0
+}

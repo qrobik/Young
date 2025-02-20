@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Net.Security;
+using System.Text.RegularExpressions;
 using YoungGeneral.Anylizers.Alphabet;
 using YoungGeneral.Anylizers.CodeUnits;
 
@@ -16,12 +17,7 @@ namespace YoungGeneral.Anylizers
 
         public static CodeUnit Parse(LexemeLine line, int lineIndex)
         {
-            foreach (var item in Enum.GetValues<CodeUnitPattern>())
-            {
-                
-            }
-
-            throw new InvalidCastException("Couldn't parse given lexemes in codeunit");
+            throw new InvalidCastException("Couldn't parse given line to codeunit");
         }
 
         private static CodeUnit MatchToCodeUnit(LexemeLine line, CodeUnitPattern pattern, int lineIndex)

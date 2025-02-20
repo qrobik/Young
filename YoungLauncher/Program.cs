@@ -78,7 +78,7 @@ internal class Program
 
         var lexemes = YoungAlphabeticAnalyzer.AnalysisStepped(testCode);
 
-        var anylizer = new YoungSymbolicCodeAnalyzer();
+        var anylizer = new YoungLexemeCodeAnalyzer();
         var info = anylizer.Analysis(lexemes.ToArray());
 
         var interpreter = new YoungInterpreter();

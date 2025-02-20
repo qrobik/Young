@@ -1,19 +1,30 @@
-<<  >>
+<< math >>
 
-Neuron{
-	bias = 0: number
-	connections = {}: NeuronConnection[]
-	
-	new()
-		
-	#=> Neuron
+Perceptron{
 }
-NeuronConnection{
+Neuron{
+	input = {}: Synapse[]
+	output = nil: Axon
+
+	bias = 0: number
+	
+	activate(value: number)
+		
+	#>> nil
+}
+Synapse{
+	connectedNeurons = {}: Neuron[]
+
 	weight = 0: number
-	
-	from = {}: Neuron
-	to = {}: Neuron
-	
-	submit()
-	#=> 0
+
+	sendSignal(signal: number)
+		
+	#>> nil
+}
+Axon{
+	connectedSynapses = {}: Synapse[]
+
+	sendSignal(signal: number)
+		
+	#>> nil
 }

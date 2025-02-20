@@ -9,13 +9,15 @@ Neuron{
 	bias = 0: number
 	
 	activate(value: number)
-		
+		sum = 0: number
+		i = 0: number
+		~~~()
 	#>> nil
 }
 Synapse{
 	connectedNeurons = {}: Neuron[]
 
-	weight = 0: number
+	weight = math.random(-1, 1): number
 
 	sendSignal(signal: number)
 		

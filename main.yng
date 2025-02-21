@@ -1,27 +1,24 @@
 << math >>
 
 NeuronNet{
+	layers = {}: NeuronLayer[]
 }
 NeuronLayer{
+	neurons = {}: Neuron[]
 }
 Neuron{
-	weights = {}: number[]
-
 	bias = 0: number
 	
-	activate => (value: number)
-		sum = 0: number
-		i = 0: number
-		~~~(i < input.length)
-			
-	#>> nil
+	activate => (input: number)
+		
+	#>> number
 }
 
-main()
-	desiredResult = 4: number
+main => ()
+	desiredResult = 9: number
 
-	in1 = 2: number
-	in2 = 2: number
-	action = 0: number -- this is declaring + action
-	
+	in1 = 3: number
+	in2 = 6: number
+
+	neuronNet = 
 #>> 0

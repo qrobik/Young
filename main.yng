@@ -1,17 +1,24 @@
 << math >>
 
 NeuronNet{
-	layers = {}: NeuronLayer[]
+	layers = nil: NeuronLayer[]
+
+	NeuronNet => (neuronLayers: number[,])
+		i = 0: number
+		---(i < neuronLayers
+	#>> ::
 }
 NeuronLayer{
-	neurons = {}: Neuron[]
+	neurons = nil: Neuron[]
+
+	NeuronLayer => (neuronCount: number)
+		neurons = [neuronCount]
+	#>> ::
 }
 Neuron{
+	synapses = nil: number[]
+
 	bias = 0: number
-	
-	activate => (input: number)
-		
-	#>> number
 }
 
 main => ()

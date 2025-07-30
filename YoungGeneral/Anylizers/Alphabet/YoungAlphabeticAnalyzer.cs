@@ -38,8 +38,8 @@ namespace YoungGeneral.Anylizers.Alphabet
                 if (source[index] == ' ')
                 {
                     index++;
-                    continue;
-                }
+                else 
+
 
                 Lexeme lexeme = GetLexeme(source[index..source.Length], index);
                 lexemes.Add(lexeme);

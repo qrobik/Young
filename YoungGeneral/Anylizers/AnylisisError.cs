@@ -8,7 +8,7 @@
         public readonly string File;
 
         public readonly int Line;
-        public readonly int Symbol;
+        public readonly int Offset;
 
         public AnylisisError(string file, string message, int line, int symbol)
         {
@@ -20,7 +20,7 @@
         }
 
         public static string FullMessage(AnylisisError warn) 
-            => string.Format(FullMessagePattern, warn.Message, warn.File, warn.Line, warn.Symbol);
+            => string.Format(FullMessagePattern, warn.Message, warn.File, warn.Line, warn.Offset);
 
         public override string ToString()
             => FullMessage(this);
